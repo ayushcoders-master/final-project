@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechMeet | Loading</title>
+    <link rel="stylesheet" href="splash.css"> 
+    <style>
+        /* Basic CSS to center the logo and ensure fade effect */
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 25% 30%, #0ea5e9 0%, #0f172a 40%, #020617 100%);
+            color: white;
+            opacity: 0; /* Start invisible for fade-in */
+            transition: opacity 1s ease-in-out;
+        }
+        .logo-container {
+            text-align: center;
+            animation: zoomIn 1.5s ease-out;
+        }
+        .logo-container img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.5);
+        }
+        .logo-text {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        .logo-text span {
+            color: #38bdf8;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-container">
+        <img src="/logo.jpg" alt="TechMeet Logo"> 
+        <div class="logo-text">Tech<span>Meet</span></div>
+    </div>
+
+    <script>
+        // --- Initialization ---
+        window.onload = () => {
+            // 1. Fade in the logo page immediately
+            document.body.style.opacity = 1;
+            
+            // 2. Redirect to login.html after 3 seconds (3000 milliseconds)
+            setTimeout(() => {
+                document.body.style.opacity = 0; // Optional: fade out before redirect
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 1000); // 1-second delay for fade-out
+            }, 3000); // Main 3-second delay
+        };
+    </script>
+</body>
+</html>

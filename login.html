@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Login | TechMeet</title>
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="bg-circle one"></div>
+  <div class="bg-circle two"></div>
+  <div class="bg-circle three"></div>
+
+  <div class="login-box">
+    <div class="logo">
+      <div class="logo-circle">
+        <img src="/logo.jpg" alt="TechMeet Logo">
+      </div>
+      <div class="logo-text">Tech<span>Meet</span></div>
+    </div>
+
+    <h2>Welcome Back 👋</h2>
+    <p>Please log in to proceed.</p>
+
+    <form id="loginForm">
+        <input type="text" id="loginUser" placeholder="Username" required>
+        <input type="password" id="loginPass" placeholder="Password" required>
+    </form>
+    
+    <button type="button" onclick="handleLogin()">Login</button>
+
+    <div class="bottom">
+      Don’t have an account? 
+      <a href="#" id="showSignup">Sign up</a>
+    </div>
+  </div>
+
+  <footer>© 2025 TechMeet — crafted with ❤️</footer>
+
+  <div class="modal-overlay" id="signupModal">
+    <div class="modal-content">
+        <span class="close-btn" id="closeSignupModal">&times;</span> 
+        <h3>Create Account</h3>
+        <form id="signupForm">
+            <input type="text" id="signupUser" placeholder="Username" required>
+            <input type="password" id="signupPass" placeholder="Password" required>
+            <input type="password" id="signupConfirmPass" placeholder="Confirm Password" required>
+            <button type="button" onclick="handleSignup()">Sign Up</button> 
+        </form>
+    </div>
+  </div>
+
+<script>
+    // --- DOM Elements (Kept for signup modal) ---
+    const loginUser = document.getElementById('loginUser');
+    const loginPass = document.getElementById('loginPass');
+    const signupModal = document.getElementById('signupModal');
+    const showSignup = document.getElementById('showSignup');
+    const closeSignupModal = document.getElementById('closeSignupModal');
+    const signupUser = document.getElementById('signupUser');
+    const signupPass = document.getElementById('signupPass');
+    const signupConfirmPass = document.getElementById('signupConfirmPass');
+
+    // Default User Data (No longer checked, but define a default username)
+    const DEFAULT_USER = "Guest";
+
+    // --- Modal Functions ---
+    function showModal() {
+        signupModal.style.display = 'flex';
+    }
+
+    function hideModal() {
+        signupModal.style.display = 'none';
+    }
+
+    // --- Login Handler (DIRECT REDIRECT) ---
+    function handleLogin() {
+        // 1. Skip validation. Use a default username or the one currently typed.
+        let user = loginUser.value.trim() || DEFAULT_USER;
+        
+        // 2. Save the user (required for splash.html welcome message)
+        localStorage.setItem("zoomUser", user);
+        
+        alert("Login successful! ");
+        
+        // 3. ⭐ DIRECT REDIRECT to splash.html ⭐
+        window.location.href = "splash.html"; 
+    }
+
+    // --- Signup Handler (Kept for modal functionality) ---
+    function handleSignup() {
+        const user = signupUser.value.trim();
+        const pass = signupPass.value.trim();
+        const confirmPass = signupConfirmPass.value.trim();
+
+        if (user === "" || pass === "" || confirmPass === "") {
+            alert("All fields are required for sign up.");
+            return;
+        }
+
+        if (pass !== confirmPass) {
+            alert("Passwords do not match.");
+            return;
+        }
+
+        // Simulating registration
+        localStorage.setItem("zoomUser", user);
+        alert(`Account created successfully for ${user}! You are now logged in.`);
+        hideModal();
+
+        // Redirects to splash.html
+        window.location.href = "splash.html";
+    }
+
+    // --- Event Listeners ---
+    showSignup.addEventListener('click', (e) => {
+        e.preventDefault();
+        showModal();
+    });
+
+    closeSignupModal.addEventListener('click', hideModal);
+
+    signupModal.addEventListener('click', (e) => {
+        if (e.target === signupModal) {
+            hideModal();
+        }
+    });
+
+    hideModal();
+</script>
+
+</body>
+</html>

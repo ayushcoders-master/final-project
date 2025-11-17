@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meet Selection | TechMeet</title>
+<link rel="stylesheet" href="splash.css">
+</head>
+<body>
+
+  <div class="selection-box">
+    <h2>Welcome to TechMeet!</h2>
+    <p id="welcomeMessage">
+        <span class="welcome-user">Hi there!</span>
+        What would you like to do?
+    </p>
+
+    <div class="button-group">
+        <!-- Buttons now use the simple redirect() function -->
+        <button onclick="redirect('start')">Start New Meeting</button>
+        <button class="button-join" onclick="redirect('join')">Join Existing Meeting</button>
+    </div>
+  </div>
+
+
+  <script>
+
+    // load animation
+    window.onload = () => {
+        document.body.style.opacity = 1;
+    };
+
+    //  Simple Redirect function 
+    function redirect(mode) {
+      // Fade out effect before redirecting
+      document.body.style.opacity = 0; 
+      
+      //redirect krdega main meeting pai
+      setTimeout(() => {
+          // redirect hoga index.html pai
+          window.location.href = `index.html?mode=${mode}`;
+      }, 1000);
+    }
+
+
+  </script>
+</body>
+</html>
